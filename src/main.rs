@@ -8,6 +8,6 @@ fn main() {
 
     let mut command = String::new();
     match io::stdin().read_line(&mut command) {
-        _ => {println!("{}: command not found",command)}
+        _ => { println!("{}: command not found", command.trim()) }
     }
 }
