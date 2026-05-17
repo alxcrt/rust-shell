@@ -9,23 +9,21 @@ fn main() {
         let mut command = String::new();
         io::stdin().read_line(&mut command).unwrap();
 
-        let command = command.trim();
+        let (cmd, args) = command.split_once(' ').unwrap();
 
 
-        match command {
+        match cmd {
             "exit" => {
                 break;
             }
-            _ if command.starts_with("echo ") => {
-                println!("{}", &command[5..]);
+            _ if cmd == "echo" => {
+                println!("{}", args);
             }
-            _ if command.starts_with("type ") => {
-                let arg = &command[5..];
-
-                if arg == "exit" || arg == "echo" || arg == "type" {
-                    println!("{} is a shell builtin", arg);
+            _ if cmd == "type " => {
+                if matches!(args, "echo" | "exit" | "type") {
+                    println!("{} is a shell builtin", args);
                 } else {
-                    println!("{}: not found", arg)
+                    println!("{}: not found", args)
                 }
             }
             _ => {
