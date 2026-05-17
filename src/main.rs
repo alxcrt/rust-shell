@@ -19,7 +19,7 @@ fn main() {
             _ if cmd == "echo" => {
                 println!("{}", args);
             }
-            _ if cmd == "type " => {
+            _ if cmd == "type" => {
                 if matches!(args, "echo" | "exit" | "type") {
                     println!("{} is a shell builtin", args);
                 } else {
