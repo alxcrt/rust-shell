@@ -19,6 +19,19 @@ fn main() {
             _ if command.starts_with("echo ") => {
                 println!("{}", &command[5..]);
             }
+            _ if command.starts_with("type ") => {
+                let arg = &command[5..];
+                match arg {
+                    "exit" => {
+                        println!("exit is a shell builtin")
+                    }
+                    "echo" => {
+                        println!("echo is a shell builtin")
+                    }
+                    _ =>
+                        println!("{} is a shell builtin", arg)
+                }
+            }
             _ => {
                 println!("{}: command not found", command.trim())
             }
