@@ -21,18 +21,11 @@ fn main() {
             }
             _ if command.starts_with("type ") => {
                 let arg = &command[5..];
-                match arg {
-                    "exit" => {
-                        println!("exit is a shell builtin")
-                    }
-                    "echo" => {
-                        println!("echo is a shell builtin")
-                    }
-                    "type" => {
-                        println!("type is a shell builtin")
-                    }
-                    _ =>
-                        println!("{}: not found", arg)
+
+                if arg == "exit" || arg == "echo" || arg == "type" {
+                    println!("{} is a shell builtin", arg);
+                } else {
+                    println!("{}: not found", arg)
                 }
             }
             _ => {
