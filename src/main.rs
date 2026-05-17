@@ -28,6 +28,9 @@ fn main() {
                     "echo" => {
                         println!("echo is a shell builtin")
                     }
+                    "type" => {
+                        println!("echo is a shell builtin")
+                    }
                     _ =>
                         println!("{}: command not found", arg)
                 }
