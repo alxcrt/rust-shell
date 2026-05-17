@@ -16,9 +16,12 @@ fn main() {
             "exit" => {
                 break;
             }
-            _ => ()
+            _ if command.starts_with("echo ") => {
+                println!("{}", command.strip_prefix("echo ").unwrap());
+            }
+            _ => {
+                println!("{}: command not found", command.trim())
+            }
         }
-
-        println!("{}: command not found", command.trim())
     }
 }
