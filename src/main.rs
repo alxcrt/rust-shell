@@ -17,7 +17,7 @@ fn main() {
                 break;
             }
             _ if command.starts_with("echo ") => {
-                println!("{}", command.strip_prefix("echo ").unwrap());
+                println!("{}", &command[5..]);
             }
             _ => {
                 println!("{}: command not found", command.trim())
