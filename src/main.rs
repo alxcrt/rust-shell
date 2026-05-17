@@ -32,7 +32,7 @@ fn main() {
                         println!("type is a shell builtin")
                     }
                     _ =>
-                        println!("{}: command not found", arg)
+                        println!("{}: not found", arg)
                 }
             }
             _ => {
