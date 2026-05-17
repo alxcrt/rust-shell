@@ -29,7 +29,7 @@ fn main() {
                         println!("echo is a shell builtin")
                     }
                     "type" => {
-                        println!("echo is a shell builtin")
+                        println!("type is a shell builtin")
                     }
                     _ =>
                         println!("{}: command not found", arg)
