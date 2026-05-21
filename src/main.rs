@@ -55,9 +55,9 @@ fn main() {
                         let output = Command::new(cmd)
                             .args(args.split(" "))
                             .output().unwrap();
-                        println!("{:?}", String::from_utf8(output.stdout));
+                        println!("{:?}", output.stdout);
                     }
-                    _ => ()
+                    _ => println!("{}: command not found",cmd);
                 }
             }
             _ => println!("{}: command not found", command.trim())
