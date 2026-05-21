@@ -49,16 +49,11 @@ fn main() {
                         }
                     }
                 }
-            _ => {
-                match find_executable(cmd) {
-                    Some(path) => {
-                        let output = Command::new(cmd)
-                            .args(args.split(" "))
-                            .output().unwrap();
-                        println!("{:?}", output.stdout);
-                    }
-                    _ => println!("{}: command not found", cmd)
-                }
+            _ if find_executable(cmd).is_some() => {
+                let output = Command::new(cmd)
+                    .args(args.split(" "))
+                    .output().unwrap();
+                print!("{}", String::from_utf8_lossy(&output.stdout));
             }
             _ => println!("{}: command not found", command.trim())
         }
