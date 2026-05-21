@@ -52,10 +52,10 @@ fn main() {
             _ => {
                 match find_executable(cmd) {
                     Some(path) => {
-                        let stdout = Command::new(cmd)
+                        let output = Command::new(cmd)
                             .args(args.split(" "))
-                            .spawn().unwrap();
-                        println!("{:?}", stdout);
+                            .output().unwrap();
+                        println!("{:?}", String::from_utf8(output.stdout));
                     }
                     _ => ()
                 }
