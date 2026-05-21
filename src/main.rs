@@ -57,7 +57,7 @@ fn main() {
                             .output().unwrap();
                         println!("{:?}", output.stdout);
                     }
-                    _ => println!("{}: command not found",cmd);
+                    _ => println!("{}: command not found", cmd)
                 }
             }
             _ => println!("{}: command not found", command.trim())
