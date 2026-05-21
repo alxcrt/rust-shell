@@ -1,8 +1,8 @@
 use is_executable::IsExecutable;
 use std::env;
+use std::io::BufRead;
 #[allow(unused_imports)]
 use std::io::{self, Write};
-use std::io::BufRead;
 use std::process::Command;
 
 
@@ -55,7 +55,7 @@ fn main() {
                         let stdout = Command::new(cmd)
                             .args(args.split(" "))
                             .spawn().unwrap();
-                        println!("{:?}", stdout
+                        println!("{:?}", stdout);
                     }
                     _ => ()
                 }
