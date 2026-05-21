@@ -36,9 +36,10 @@ fn main() {
         match cmd {
             "exit" => break,
             "echo" => println!("{}", args),
+            "pwd" => println!("{}", env::current_dir().unwrap().to_string_lossy());
             "type" =>
                 match args {
-                    "echo" | "exit" | "type" => {
+                    "echo" | "exit" | "type" | "pwd"=> {
                         println!("{} is a shell builtin", args);
                     }
                     _ => {
@@ -48,9 +49,6 @@ fn main() {
                         }
                     }
                 }
-            "pwd" => {
-                println!("{}", env::current_dir().unwrap().to_string_lossy());
-            }
             _ if find_executable(cmd).is_some() => {
                 let output = Command::new(cmd)
                     .args(args.split(" "))
