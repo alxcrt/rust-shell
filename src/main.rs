@@ -2,6 +2,7 @@ use is_executable::IsExecutable;
 use std::env;
 #[allow(unused_imports)]
 use std::io::{self, Write};
+use std::process::Command;
 
 
 fn find_executable(command: &str) -> Option<String> {
@@ -16,7 +17,6 @@ fn find_executable(command: &str) -> Option<String> {
         }
         _ => return None
     }
-
     return None;
 }
 
@@ -48,6 +48,22 @@ fn main() {
                         }
                     }
                 }
+            _ => {
+                match find_executable(cmd) {
+                    Some(path) => {
+                        let output = Command::new(cmd)
+                            .arg(args)
+                            .output();
+                        match output {
+                            Ok(res) => {
+                                println!("{:?}", res);
+                            }
+                            Err(_) => {}
+                        }
+                    }
+                    _ => ()
+                }
+            }
             _ => println!("{}: command not found", command.trim())
         }
     }
