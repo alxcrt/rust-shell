@@ -1,6 +1,5 @@
 use is_executable::IsExecutable;
 use std::env;
-use std::io::BufRead;
 #[allow(unused_imports)]
 use std::io::{self, Write};
 use std::process::Command;
@@ -49,6 +48,9 @@ fn main() {
                         }
                     }
                 }
+            "pwd" => {
+                println!("{}", env::current_dir().unwrap().to_string_lossy());
+            }
             _ if find_executable(cmd).is_some() => {
                 let output = Command::new(cmd)
                     .args(args.split(" "))
