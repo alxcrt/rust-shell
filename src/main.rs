@@ -2,6 +2,7 @@ use is_executable::IsExecutable;
 use std::env;
 #[allow(unused_imports)]
 use std::io::{self, Write};
+use std::io::BufRead;
 use std::process::Command;
 
 
@@ -53,8 +54,8 @@ fn main() {
                     Some(path) => {
                         let stdout = Command::new(cmd)
                             .args(args.split(" "))
-                            .output().unwrap().stdout;
-                        println!("{:?}", stdout);
+                            .spawn().unwrap();
+                        println!("{:?}", stdout
                     }
                     _ => ()
                 }
