@@ -9,7 +9,9 @@ fn find_executable(command: &str) -> Option<String> {
         Ok(paths) => {
             for path in env::split_paths(&paths) {
                 let full_path = path.join(command);
-                return full_path.is_executable().then_some(full_path.to_str()?.to_string());
+                if full_path.is_executable() {
+                    return Some(full_path.to_str()?.to_string());
+                }
             }
         }
         _ => return None
