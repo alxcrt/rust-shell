@@ -52,7 +52,7 @@ fn main() {
                 match find_executable(cmd) {
                     Some(path) => {
                         let stdout = Command::new(cmd)
-                            .arg(args)
+                            .args(args.split(" "))
                             .output().unwrap().stdout;
                         println!("{:?}", stdout);
                     }
