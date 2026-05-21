@@ -54,12 +54,7 @@ fn main() {
                         let output = Command::new(cmd)
                             .arg(args)
                             .output();
-                        match output {
-                            Ok(res) => {
-                                println!("{:?}", res);
-                            }
-                            Err(_) => {}
-                        }
+                        println!("{:?}", output);
                     }
                     _ => ()
                 }
