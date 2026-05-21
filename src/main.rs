@@ -36,10 +36,10 @@ fn main() {
         match cmd {
             "exit" => break,
             "echo" => println!("{}", args),
-            "pwd" => println!("{}", env::current_dir().unwrap().to_string_lossy());
+            "pwd" => println!("{}", env::current_dir().unwrap().to_string_lossy()),
             "type" =>
                 match args {
-                    "echo" | "exit" | "type" | "pwd"=> {
+                    "echo" | "exit" | "type" | "pwd" => {
                         println!("{} is a shell builtin", args);
                     }
                     _ => {
